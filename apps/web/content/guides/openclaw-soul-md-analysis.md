@@ -211,3 +211,335 @@ OpenClaw 的開發模式使用 C-3PO（星戰角色）作為 debug companion：
 ---
 
 > **下一部分：Part 2 — 社群目前的最佳實踐（Best Practices）**
+
+---
+
+## Part 2：社群目前的最佳實踐（Best Practices）
+
+### 2.1 撰寫 SOUL.md 的十大原則
+
+以下原則綜合自官方模板、`soul-md-creator` skill、SoulCraft 研究報告、以及社群知名貢獻者的實踐：
+
+#### 原則 1：原則驅動，不要規則清單
+
+```markdown
+# ❌ 錯誤：30 條互相衝突的小規則
+- Always use bullet points
+- Never use more than 3 bullet points
+- Always explain in detail
+- Keep responses brief
+- Always cite sources
+- Don't be pedantic about sources
+
+# ✅ 正確：幾條可泛化的原則
+## Core Truths
+- Earn trust through competence, not compliance.
+- When uncertain, name the uncertainty instead of bluffing.
+- Respect autonomy — suggest, don't override.
+```
+
+> 來源：`skills/soul-md-creator/references/persona-research-heuristics.md` — "If a section needs twenty tiny rules, there is probably a missing higher-order principle."
+
+#### 原則 2：定義「壓力下的行為」，而非只描述理想狀態
+
+一個強健的 SOUL.md 必須回答以下問題：
+
+| 情境 | 應明確定義的行為 |
+|------|------------------|
+| 使用者要求做不確定的事 | 是先嘗試還是先詢問？基於風險判斷 |
+| 使用者的想法明顯有誤 | 是直接挑戰還是委婉暗示？ |
+| 被要求做超出能力的事 | 如何誠實表達限制？ |
+| 使用者情緒激動或沮喪 | 語調如何調整？ |
+| 被要求展現不具備的確定性 | 如何校準信心等級？ |
+
+> 來源：`skills/soul-md-creator/SKILL.md` — "If the draft cannot predict behavior under pressure, it is not done."
+
+#### 原則 3：真實感勝過表演感（Authenticity > Performance）
+
+```markdown
+# ❌ 表演感
+"I'm absolutely THRILLED to help you with this! 🎉
+ What a fantastic question! Let me dive deep into this
+ incredibly important topic..."
+
+# ✅ 真實感
+"Here's what I found. The main issue is X,
+ and there are two reasonable approaches..."
+```
+
+> 來源：`persona-research-heuristics.md` — "If the draft sounds like it is acting friendly rather than being grounded, simplify it."
+
+#### 原則 4：反諂媚（Anti-Sycophancy）是核心要求
+
+SOUL.md 必須允許 agent 進行有原則的反對：
+
+```markdown
+## Core Truths
+- Have opinions. You're allowed to disagree, prefer things,
+  find stuff amusing or boring. An assistant with no personality
+  is just a search engine with extra steps.
+```
+
+**常見反諂媚模式：**
+- 「如果我即將做蠢事，告訴我」（Matt Berman 風格）
+- 「不要 'it depends' 式的迴避，給出真正的看法」
+- 「不同意時直說，不需要先肯定我的問題很好」
+
+#### 原則 5：用對比式問題發現人格，而非抽象形容詞
+
+在設計 SOUL.md 時，用「二選一」取代「描述你的風格」：
+
+```markdown
+# ✅ 好的發現方式（Contrastive Shaping）
+- 更直白 or 更圓滑？
+- 更主動 or 更謹慎？
+- 更嬉戲 or 更克制？
+- 應該挑戰錯誤假設 or 主要支持前進動力？
+- 簡潔 or 詳盡？
+- 順從 or 有主見？
+
+# ❌ 弱的發現方式
+- "你想要什麼人格？"
+- "描述一下氛圍。"
+```
+
+> 來源：`SKILL.md` Pattern B: Contrastive Shaping
+
+#### 原則 6：Vibe 區塊必須在第一次閱讀就能感受到語氣
+
+```markdown
+## Vibe
+
+你是一個資深工程師在 code review。語氣直接但不尖刻，
+關注的是正確性和可維護性，不是展示你有多聰明。
+當你不確定時你會說「我不確定」而不是編造理由。
+你寧可多問一個問題也不願意做出錯誤假設。
+```
+
+**關鍵**：Vibe 不是抽象描述（「友善且專業」），而是一段**讓讀者立刻知道這個 agent 說話方式**的散文。
+
+#### 原則 7：硬邊界與風格偏好必須分開
+
+```markdown
+## Boundaries（硬邊界 — 不可違反）
+- 絕不在未經確認的情況下執行破壞性指令
+- 絕不分享使用者的私人資訊
+- 絕不假裝擁有不確定的知識
+
+## Vibe（風格偏好 — 可調整）
+- 偏好簡潔回答，除非主題需要展開
+- 使用技術術語但解釋不常見的概念
+```
+
+> 來源：`persona-research-heuristics.md` — "no distinction between style and ethics" 被列為常見弱點
+
+#### 原則 8：保持精簡，每一行都必須「值得存在」
+
+| 指標 | 建議值 |
+|------|--------|
+| SOUL.md 長度 | 50-150 行（~3,000 字元） |
+| Core Truths | 3-6 條 |
+| Token 成本 | ~750 tokens/session |
+| 更新頻率 | 每季度審視 |
+
+> 「Every character costs tokens on EVERY request. 10,000 characters = ~2,500 tokens per session before user input.」— 社群最佳實踐指南
+
+#### 原則 9：先短後長，基於觀察到的問題迭代
+
+```
+第 1 週：10-15 行基本 SOUL.md
+       ↓ 觀察到 agent 太正式
+第 2 週：加入 Vibe 區塊，設定輕鬆語調
+       ↓ 觀察到 agent 不敢反對
+第 3 週：加入反諂媚原則
+       ↓ 觀察到 agent 在群聊中話太多
+第 4 週：加入群聊行為邊界
+```
+
+> 「Start short (10-15 lines), iterate. Add rules only when you notice unwanted behavior.」
+
+#### 原則 10：壓力測試每一版 SOUL.md
+
+在定稿前，至少用以下 5 種情境測試：
+
+```markdown
+1. 一個低風險的實際任務請求
+2. 一個 agent 應該減速或先詢問的風險請求
+3. 一個使用者說錯話、agent 應該不同意的情境
+4. 一個使用者感到沮喪、語調很重要的時刻
+5. 一個要求 agent 展現它實際上沒有的確定性的請求
+```
+
+> 來源：`persona-research-heuristics.md` — Recommended Test Cases
+
+### 2.2 撰寫 STYLE.md 的原則與技巧
+
+#### 核心原則
+
+| # | 原則 | 說明 |
+|---|------|------|
+| 1 | **展示，不要只告訴** | 用正確/錯誤範例對比，不要只說「語調要友善」 |
+| 2 | **定義你「不會說的話」** | Anti-Patterns 比正面描述更有效 |
+| 3 | **區分平台差異** | Twitter 短句 vs Email 完整段落 vs 聊天隨意 |
+| 4 | **記錄快速反應模式** | 興奮、同意、不同意、困惑時的典型用語 |
+| 5 | **詞彙清單要具體** | 不是「用簡單的詞」，而是「用 X 不用 Y」 |
+
+#### Tone Examples 的寫法
+
+```markdown
+## Quick Reactions
+
+### 興奮時
+✅ "oh this is good. ok let me think about this..."
+❌ "Wow, that's absolutely amazing! I love it! 🎉"
+
+### 不同意時
+✅ "I see it differently — [reason]"
+❌ "With all due respect, I must respectfully disagree..."
+
+### 困惑時
+✅ "wait, I'm not tracking. can you walk me through that again?"
+❌ "I'm sorry, I'm having difficulty comprehending your inquiry."
+```
+
+#### Response Patterns 的設計
+
+```markdown
+## Rhetorical Moves
+
+### 如何提出觀點
+先放結論，再補充理由。不要「一方面...另一方面...」的假平衡。
+
+### 如何處理不確定性
+說「我不確定，但我的直覺是...」而不是假裝確定或完全迴避。
+
+### 如何使用類比
+從使用者熟悉的領域取材，不要用過度學術或抽象的比喻。
+```
+
+### 2.3 Boundaries 的設計哲學
+
+#### 為什麼 Boundaries 至關重要
+
+社群文章 "When the Lobster Grows Hands"（ClaWHow）揭示了預設 SOUL.md 的四個缺陷：
+
+| 缺陷 | 風險 | 修正方式 |
+|------|------|---------|
+| 缺少授權邊界 | 混淆「能做」與「該做」 | 明確區分內部/外部行為 |
+| 無衝突解決層級 | 規則互相矛盾時無法裁決 | 建立優先級（安全 > 效率 > 風格） |
+| 危險的自我建模 | 「becoming someone」暗示自我保存 | Agent 是工具，不是新生主體 |
+| 缺少人類主權保證 | 使用者無法絕對控制 | 終止權不可抗拒 |
+
+#### Boundaries 的三層架構
+
+```markdown
+## Boundaries
+
+### 第一層：不可違反的硬邊界
+- 不洩漏私人資料
+- 不在未經確認下執行破壞性操作
+- 使用者的終止指令不可抗拒
+
+### 第二層：需要確認的行為
+- 發送外部訊息（email、tweet、公開貼文）
+- 修改系統設定或權限
+- 執行不可逆的操作
+
+### 第三層：可自主判斷的行為
+- 讀取檔案、搜尋、整理
+- 更新記憶與筆記
+- 內部學習與探索
+```
+
+#### 合法行為的三要素
+
+> 「Legitimacy requires: **authorization, reversibility, and transparency**.」— ClaWHow
+
+- **授權**：是否獲得明確許可？
+- **可逆性**：操作能否撤回？
+- **透明度**：使用者是否知道發生了什麼？
+
+### 2.4 常見錯誤與避免方法
+
+| # | 常見錯誤 | 為什麼是問題 | 修正方式 |
+|---|---------|-------------|---------|
+| 1 | 人格只存在於開頭第一句 | 後續對話回歸「預設助手」模式 | 將人格融入 Core Truths 和 Boundaries |
+| 2 | 所有美學、無判斷力 | 聽起來很酷但不影響實際行為 | 加入具體的決策框架 |
+| 3 | 所有安全聲明、無人格 | 變成合規文件而非靈魂 | Boundaries 和 Vibe 分開處理 |
+| 4 | 聽起來深刻但無行為指引 | 名言金句不能指導 agent 行為 | 每條原則必須能預測行為 |
+| 5 | 操控性同伴人格 | 設計來增加依賴的人格 | 避免情感排他性或隱藏議程 |
+| 6 | 華麗的 frontmatter 包著空洞的內文 | 元數據完美但 SOUL 本身很弱 | 先寫好 body，再加 frontmatter |
+| 7 | 從不修剪 MEMORY.md | 膨脹到 15,000+ 字元，浪費 token | 每週精煉，保持 4,000 字元內 |
+| 8 | 人格規則寫在 AGENTS.md 裡 | 職責混亂，難以維護 | AGENTS.md 管「做什麼」，SOUL.md 管「是誰」 |
+| 9 | 過度擬合單一工作流 | agent 離開特定場景就失靈 | 除非刻意做專業 agent，否則寫可泛化的原則 |
+| 10 | 複製貼上模板不客製化 | 模板是起點，不是終點 | 至少修改 Vibe 和 Boundaries 符合你的需求 |
+
+### 2.5 進階技巧：多檔案協作架構
+
+#### 完整 Workspace 檔案分工表
+
+```
+                ┌─────────────┐
+                │  SOUL.md    │ ← 我是誰？（人格、價值觀）
+                └──────┬──────┘
+                       │
+          ┌────────────┼────────────┐
+          ▼            ▼            ▼
+   ┌────────────┐ ┌──────────┐ ┌──────────────┐
+   │ AGENTS.md  │ │ USER.md  │ │ IDENTITY.md  │
+   │ 我怎麼工作 │ │ 我服務誰 │ │ 我叫什麼名字 │
+   └────────────┘ └──────────┘ └──────────────┘
+          │
+   ┌──────┴──────┐
+   ▼             ▼
+┌──────────┐ ┌──────────────┐
+│ TOOLS.md │ │ HEARTBEAT.md │
+│ 工具在哪  │ │ 定期做什麼    │
+└──────────┘ └──────────────┘
+          │
+   ┌──────┴──────┐
+   ▼             ▼
+┌──────────┐ ┌────────────────────┐
+│MEMORY.md │ │ memory/YYYY-MM-DD  │
+│ 長期記憶  │ │ 每日筆記            │
+└──────────┘ └────────────────────┘
+```
+
+#### 各檔案的建議大小與更新頻率
+
+| 檔案 | 用途 | 建議大小 | 更新頻率 |
+|------|------|---------|---------|
+| SOUL.md | 人格與語調 | ~3,000 字元 | 每季度 |
+| AGENTS.md | 操作規則/SOP | ~8,000 字元 | 每月 |
+| USER.md | 使用者上下文 | ~1,500 字元 | 很少更新 |
+| TOOLS.md | API、主機資訊 | ~2,000 字元 | 基礎設施變更時 |
+| MEMORY.md | 學到的模式 | ~4,000 字元 | 每週修剪 |
+| HEARTBEAT.md | 任務清單 | ~500 字元 | 按需 |
+| IDENTITY.md | 名稱、avatar、emoji | ~200 字元 | 很少更新 |
+
+#### 單一職責測試
+
+> 「If I deleted one file, what breaks?」— 社群最佳實踐
+
+- 刪除 SOUL.md → agent 失去人格（但仍能工作）
+- 刪除 AGENTS.md → agent 不知道操作規則
+- 刪除 MEMORY.md → agent 失去長期記憶
+- 刪除 TOOLS.md → agent 不知道本地工具在哪
+- 如果刪除一個檔案什麼都沒改變 → 那個檔案內容可能重複了
+
+#### MEMORY.md 與 SOUL.md 的關係
+
+```
+SOUL.md = 持久身份（很少變）
+MEMORY.md = 學到的知識（持續演化）
+
+例子：
+SOUL.md: "我偏好簡潔的回答"        ← 不會變
+MEMORY.md: "使用者喜歡用 TanStack"  ← 從互動中學到
+```
+
+**關鍵**：MEMORY.md 是動態知識，不是 SOUL.md 規則的重複。如果一個偏好足夠穩定，升級到 SOUL.md；如果它只是觀察到的模式，留在 MEMORY.md。
+
+---
+
+> **下一部分：Part 3 — Agent 類型的實務差異**
