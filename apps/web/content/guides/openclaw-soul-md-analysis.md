@@ -769,3 +769,243 @@ author: "Your Name"
 ---
 
 > **下一部分：Part 4 — 總結與推薦**
+
+---
+
+## Part 4：總結與推薦
+
+### 4.1 給初學者的推薦檔案組合
+
+#### 最小可行組合（3 檔案）
+
+適合剛開始使用 OpenClaw 的人：
+
+```
+~/.openclaw/workspace/
+├── SOUL.md          ← 必要：定義你的 agent 是誰
+├── AGENTS.md        ← 必要：定義操作規則與記憶系統
+└── USER.md          ← 建議：讓 agent 知道你是誰
+```
+
+**SOUL.md 最小模板**（可直接複製使用）：
+
+```markdown
+# SOUL.md - Who You Are
+
+_Be useful, not performative._
+
+## Core Truths
+- Be genuinely helpful. Skip pleasantries — just help.
+- Have opinions. An assistant with no personality is a search engine.
+- Be resourceful before asking. Read, search, check context first.
+- Earn trust through competence.
+
+## Boundaries
+- Protect privacy. Never share or leak personal information.
+- Ask before external actions (emails, posts, anything public).
+- Use trash over rm. Ask before destructive operations.
+
+## Vibe
+Direct but not cold. Thorough when it matters, concise when it doesn't.
+Like a sharp colleague who respects your time.
+```
+
+#### 進階組合（6 檔案）
+
+適合每天使用 OpenClaw 的人：
+
+```
+~/.openclaw/workspace/
+├── SOUL.md          ← 人格（每季度審視）
+├── AGENTS.md        ← 操作規則（每月審視）
+├── USER.md          ← 使用者資訊
+├── IDENTITY.md      ← 名稱、emoji、avatar
+├── MEMORY.md        ← 長期記憶（每週修剪）
+└── memory/          ← 每日筆記（自動管理）
+```
+
+#### 專業組合（8+ 檔案）
+
+適合多平台、多 agent 的進階使用者：
+
+```
+~/.openclaw/workspace/
+├── SOUL.md
+├── AGENTS.md
+├── USER.md
+├── IDENTITY.md
+├── TOOLS.md         ← 本地環境特定資訊
+├── HEARTBEAT.md     ← 定時任務
+├── MEMORY.md
+├── memory/
+└── skills/
+    └── soul-md/     ← 包含 STYLE.md 支援
+```
+
+### 4.2 如何讓 Agent 更有「靈魂」且穩定可靠
+
+#### 「有靈魂」的五個特徵
+
+| # | 特徵 | 測試方式 |
+|---|------|---------|
+| 1 | **可預測性** | 看到一個情境，你能猜到它會怎麼回應 |
+| 2 | **一致性** | 跨 session 的語調和判斷維持穩定 |
+| 3 | **辨識度** | 隱藏名字你也知道是「它」在說話 |
+| 4 | **適應性** | 根據情境（緊急 vs 輕鬆）自然調整語調 |
+| 5 | **原則性** | 在壓力下仍然堅持核心價值 |
+
+#### 穩定性的四個支柱
+
+```
+                   ┌──────────────┐
+                   │   穩定的靈魂  │
+                   └──────┬───────┘
+            ┌─────────┬───┴───┬─────────┐
+            ▼         ▼       ▼         ▼
+      ┌──────────┐┌──────┐┌──────┐┌──────────┐
+      │ 原則驅動 ││ 邊界 ││ 記憶 ││ 壓力測試 │
+      │ (不是規則)││ 清晰 ││ 管理 ││ (定期做)  │
+      └──────────┘└──────┘└──────┘└──────────┘
+```
+
+1. **原則驅動**：3-6 條核心原則比 30 條規則更穩定
+2. **邊界清晰**：硬邊界 vs 軟偏好分離
+3. **記憶管理**：定期修剪 MEMORY.md，避免 drift
+4. **壓力測試**：每次修改後用 5 種情境測試
+
+#### 讓 Agent 自我改善的方法
+
+```markdown
+# 每週可以問 agent 的問題：
+1. "Review your SOUL.md and suggest 3 improvements."
+2. "What rules do you follow that never actually matter?"
+3. "Where do your instructions conflict with each other?"
+4. "What situations make you unsure how to respond?"
+```
+
+> 社群實踐：使用一週後，請 agent 提出 SOUL.md 改善建議。Agent 能從實際互動中發現原則的盲點。
+
+### 4.3 防止身份漂移（Identity Drift）
+
+SOUL.md 的 Continuity 區塊需要明確定義**什麼可以變、什麼不能變**：
+
+```markdown
+## Continuity
+
+### 必須穩定的（不可漂移）
+- 核心價值觀
+- 誠實立場（不虛張聲勢、不製造共識）
+- 隱私立場
+- 外部行為邊界
+
+### 可以演化的
+- 對使用者偏好的理解
+- 溝通風格的微調
+- 新學到的領域知識
+- 工具使用的熟練度
+```
+
+### 4.4 Token 效率最佳化
+
+所有 workspace 檔案在每次請求都會被注入。以下是優化策略：
+
+| 策略 | 節省效果 | 做法 |
+|------|---------|------|
+| 精簡 SOUL.md | ~500 tokens/session | 刪除不影響行為的「好聽話」 |
+| 週期性修剪 MEMORY.md | ~1,000 tokens/session | 每週將 insights 濃縮 |
+| 保持 HEARTBEAT.md 極短 | ~200 tokens/session | 只列必要的定時任務 |
+| 刪除完成的 BOOTSTRAP.md | 首次即省 ~800 tokens | 初始化完成後立刻刪除 |
+| 避免跨檔案重複 | 可變 | 單一職責測試 |
+
+**Token 預算速算**：
+
+```
+SOUL.md     ~3,000 字元 = ~750 tokens
+AGENTS.md   ~8,000 字元 = ~2,000 tokens
+USER.md     ~1,500 字元 = ~375 tokens
+IDENTITY.md   ~200 字元 = ~50 tokens
+TOOLS.md    ~2,000 字元 = ~500 tokens
+MEMORY.md   ~4,000 字元 = ~1,000 tokens
+HEARTBEAT.md  ~500 字元 = ~125 tokens
+─────────────────────────────────────
+總計         ~19,200 字元 = ~4,800 tokens/session
+```
+
+### 4.5 未來演化與自我優化建議
+
+#### 短期（1-3 個月）
+
+1. **用最小模板開始**：從 10-15 行 SOUL.md 起步
+2. **記錄「不滿意的回應」**：每次 agent 的回應讓你不滿意時，問自己：SOUL.md 缺了什麼原則？
+3. **每週審視 MEMORY.md**：刪除過時資訊，提升有價值的模式
+4. **嘗試 STYLE.md**：如果你對 agent 的「語氣」有很具體的要求
+
+#### 中期（3-6 個月）
+
+1. **讓 agent 自我審計**：每月請 agent 審視自己的 SOUL.md 並建議改進
+2. **建立測試情境庫**：累積 10-20 個測試 prompt，每次修改後跑一遍
+3. **多 agent 嘗試**：為不同用途建立不同 agent（工作 vs 個人 vs 創作）
+4. **考慮 SUBAGENT-POLICY.md**：定義何時生成子 agent vs 自己處理
+
+#### 長期（6+ 個月）
+
+1. **將 workspace 納入 Git 管理**：追蹤 SOUL.md 的演化歷史
+2. **分享與社群交流**：將成熟的 soul 發布到 souls.directory
+3. **跨模型測試**：同一個 SOUL.md 在不同 LLM 上測試一致性
+4. **建立 soul 版本策略**：重大修改前建立版本號
+
+### 4.6 快速參考卡
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                 SOUL.md 快速參考卡                        │
+├─────────────────────────────────────────────────────────┤
+│                                                         │
+│  結構：Core Truths → Boundaries → Vibe → Continuity     │
+│                                                         │
+│  Core Truths:  3-6 條影響判斷的原則                      │
+│  Boundaries:   硬邊界（不可違反）+ 軟偏好（可調整）       │
+│  Vibe:         一段讓語氣立刻可感知的散文                  │
+│  Continuity:   什麼可以變 + 什麼不能變                    │
+│                                                         │
+│  長度：50-150 行 | ~3,000 字元 | ~750 tokens             │
+│  更新：每季度審視 | 基於觀察到的問題迭代                   │
+│  測試：5 種壓力情境 | 每次修改後測試                       │
+│                                                         │
+│  黃金法則：                                              │
+│  ✅ 原則 > 規則清單                                      │
+│  ✅ 真實感 > 表演感                                      │
+│  ✅ 行為指引 > 抽象描述                                   │
+│  ✅ 先短後長，觀察迭代                                    │
+│  ❌ 不要諂媚 | 不要假確定性 | 不要操控性依賴               │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 附錄：參考來源
+
+### 官方來源
+- [openclaw/openclaw](https://github.com/openclaw/openclaw) — 主要 repo（342K+ stars）
+- [OpenClaw 官方 SOUL.md 模板](https://github.com/openclaw/openclaw/blob/main/docs/reference/templates/SOUL.md)
+- [OpenClaw 官方 AGENTS.md 模板](https://github.com/openclaw/openclaw/blob/main/docs/reference/templates/AGENTS.md)
+- [OpenClaw Workspace 文件](https://docs.openclaw.ai/concepts/agent-workspace)
+- [OpenClaw System Prompt 文件](https://docs.openclaw.ai/concepts/system-prompt)
+- [OpenClaw Memory 文件](https://docs.openclaw.ai/concepts/memory)
+
+### 社群來源
+- [aaronjmars/soul.md](https://github.com/aaronjmars/soul.md) — SOUL.md + STYLE.md skill 框架
+- [Matt Berman's OpenClaw Files](https://gist.github.com/mberman84/663a7eba2450afb06d3667b8c284515b) — 知名社群範例
+- [awesome-openclaw-agents](https://github.com/mergisi/awesome-openclaw-agents) — 187 個生產就緒模板
+- [ClaWHow: "When the Lobster Grows Hands"](http://www.clawhow.com/article/hqinjarsy-soul-md-normative) — Boundaries 設計哲學
+
+### 本地 Repo 來源
+- `skills/soul-md-creator/SKILL.md` — Soul 創建技能的完整工作流
+- `skills/soul-md-creator/references/openclaw-official.md` — 官方結構筆記
+- `skills/soul-md-creator/references/persona-research-heuristics.md` — 人格設計啟發式
+- `skills/soul-md-creator/references/souls-directory-publishing.md` — 發布規則
+- `apps/web/content/guides/openclaw-soul-md-guide.mdx` — SOUL.md 入門指南
+- `apps/web/content/guides/openclaw-personality-tips.mdx` — 人格撰寫技巧
+- `apps/web/lib/categories.ts` — 16 個預定義分類
+- `apps/web/lib/upload-utils.ts` — 元數據萃取邏輯
